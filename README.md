@@ -1,26 +1,43 @@
-# Coolblue interview assignment
+# Introduction
+This is a codebase based on a [Coolblue assignment](docs/assignment.md). 
+The goal of this codebase is to show understanding of coding and project best practices.
 
-Welcome to the Coolblue interview assignment. 
-Before you appears a small codebase, whose simple purpose it is to retrieve shopping cart information from a database and display it to the browser. As you can undoubtedly see this codebase has various issues:
+# Testing
+Unit tests can be run with PHPunit:
+```
+bin/phpunit
+```
+Integration tests are run via Behat:
+```
+vendor/bin/behat
+```
 
-* Incorrect separation of concerns
-* Various SOLID-principles are not (correctly) adhered to
-* No test coverage
-* Not using external dependencies like a DI container, template engine, etcetera
+# Steps for improvement
+While this assignment contains some refactoring, more improvements could be made.
 
-It's generally just not a very nice codebase, and we'd like to see it improved.
+## Usage of value objects
+Currently the Item entity contains constants regarding its type. 
+It would be nice to refactoring these types away to a separate value object, which is responsible for validating its validity.
+The same could be done for a `Quantity` and `Price` value objects, as these can encapsulate logic regarding their validity as well.   
 
-## The assignment
+## Introduce ports and adapters
+The infrastructure layer currently contains a repository implementation for MYSQL. 
+This implementation could be rewritten according to the [Ports & adapters](https://matthiasnoback.nl/2017/08/layers-ports-and-adapters-part-3-ports-and-adapters/) architecture.
+Doing so makes testing external dependencies even easier, as well as improving the ability to swap out adapters.
 
-Your job in this assignment is to take some time and improve this codebase. You can do this in any way you like, and you can take it as far as you'd like. Rewrite chunks, unit test it first, use composer components, change the MySQL schema completely, or even use a framework and migrate it to that.
+## Test coverage
+The test coverage has been improved by adding an integration test and a few unit tests. 
+This could be improved by adding more unit test coverage, as this is the cheapest way of making sure all scenarios are tested.
 
-There's only 1 sure thing that we'd like to see you change: Currently there's a hard dependency in MySQL in the repository. We would like the possibility in the future to swap out the data store easily. You don't have to write a new adapter yet, just make it possible for us to easily swap implementations.
+## Quality assurance
+Currently quality has been improved, but there's more to work on. For example:
+- Code style is not checked, this can be done by introducing [PHPMD](https://github.com/phpmd/phpmd) or [PHPCS](https://github.com/squizlabs/PHP_CodeSniffer).
+- No static analysis is done just yet, think of tooling like [PSALM](https://github.com/vimeo/psalm) or  [PHPStan](https://github.com/phpstan/phpstan) for doing so.
+- Integration tests not run via actual browsers. Looking like [Browserstack](https://www.browserstack.com/) or [ChromeDriver](https://chromedriver.chromium.org/) allow for testing the actual weg page.
+- No security checks are done currently. Tooling like the [Sensiolabs Security Checker](https://github.com/sensiolabs/security-checker) could automatically scan for security vulnerabilities.
+- No CI environment has been setup, which means faulty code could be pushed to master. [Gitlab CI](https://docs.gitlab.com/ee/ci/) could be introduced to facilitate this.
+- The violations in the layered architecture could be automatically detected using [Deptrac](https://github.com/sensiolabs-de/deptrac).
 
-What we're mostly looking for is to see is what you chose to tackle and how you went about it. We'd appreciate it if you can make regular git commits during you working on the project, and to zip the .git folder with your handed in assignment, so we get a feel for the way in which you've worked and how you went about changing the application.
-
-The aim is to spend approximately 2 hours on this assignment. If you didn't get to something in that time you'd still like to have tackled, feel free to add a readme file like this to your project with the next steps you would have done, given more time.
-
-## Running the application
-To get you started easily the codebase comes with a docker-compose setup. Provided you have docker installed, start the app with `docker-compose up`, after which you can access the "application" via `http://localhost:8080`. Alternatively you can run your own basic PHP server. All dependencies like PHP version and required extensions are specified in the composer.json file.
-
-## Good luck!
+## Credentials
+The `.env` file currently contains database credentials. This should be moved to a `.env.local` file instead.
+That `.env.local` file should not be included in Git as it contains sensitive data.
