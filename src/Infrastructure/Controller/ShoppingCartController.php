@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Controller;
 
-use App\Infrastructure\Entity\ShoppingCart;
-use App\Infrastructure\Repository\ShoppingCartRepository;
+use App\Domain\Entity\Cart;
+use App\Domain\Repository\CartRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 final class ShoppingCartController extends AbstractController
 {
-    /** @var ShoppingCartRepository */
+    /** @var CartRepository */
     private $repository;
 
-    public function __construct(ShoppingCartRepository $repository)
+    public function __construct(CartRepository $repository)
     {
         $this->repository = $repository;
     }
@@ -26,9 +26,9 @@ final class ShoppingCartController extends AbstractController
         $cart = $this->repository->find($id);
 
         if ($cart === null) {
-            $cart = new ShoppingCart;
+            $cart = new Cart([]);
         }
 
-        return $this->render('cart.html.twig', ['cart' => $cart]);
+        return $this->render('cart.html.twig', ['cart' => $cart->toDto()]);
     }
 }

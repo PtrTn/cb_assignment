@@ -60,12 +60,4 @@ final class ShoppingCartItem
      * @ORM\JoinColumn(name="shoppingcartlineid", referencedColumnName="shoppingcartlineid")
      */
     public $line;
-
-    /**
-     * @return int
-     */
-    public function getSubtotal(): int
-    {
-        return $this->quantity * $this->unitprice;
-    }
 }

@@ -31,23 +31,4 @@ final class ShoppingCart
     {
         $this->lines = new ArrayCollection;
     }
-
-    /**
-     * @return int
-     */
-    public function getTotal(): int
-    {
-        $total = 0;
-
-        foreach ($this->lines as $line)
-        {
-            /** @var ShoppingCartLine $line */
-            foreach ($line->items as $item) {
-                /** @var ShoppingCartItem $item */
-                $total += $item->getSubtotal();
-            }
-        }
-
-        return $total;
-    }
 }
