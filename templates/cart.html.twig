@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coolblue Shopping Cart</title>
+    <style>
+        body {
+            font-family: sans-serif;
+        }
+
+        table {
+            width: 100%;
+        }
+
+        table th {
+            text-align: left;
+            font-size: 125%;
+        }
+
+        table td {
+            padding-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+<table>
+    <thead>
+    <tr>
+        <th>Product name</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for line in cart.getLines() %}
+    <tr>
+        <td>
+            {% for item in line.getItems() %}
+                {% if item.getProductClass() == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                    <strong>{{ item.getProductName }}</strong><br/>
+                {% else %}
+                    {{ item.getProductClass()|capitalize }}: {{ item.getProductName }}<br/>
+                {% endif %}
+            {% endfor %}
+        </td>
+        <td>
+            {% for item in line.getItems() %}
+                {% if item.getProductClass() == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                    <strong>{{ item.getQuantity }}</strong><br/>
+                {% else %}
+                    {{ item.getQuantity }}<br/>
+                {% endif %}
+            {% endfor %}
+        </td>
+        <td>
+
+            {% for item in line.getItems() %}
+                {% if item.getProductClass() == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                    <strong>&euro; {{ (item.getSubtotal / 100)|number_format(2) }}</strong><br/>
+                {% else %}
+                    &euro; {{ (item.getSubtotal / 100)|number_format(2) }}<br/>
+                {% endif %}
+            {% endfor %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<strong>Total: &euro; {{ (cart.getTotal() / 100)|number_format(2) }}</strong>
+</body>
+</html>

@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-namespace Coolblue\Interview\Repository;
+namespace App\Repository;
 
-use Coolblue\Interview\Entity\ShoppingCart;
-use Coolblue\Interview\Entity\ShoppingCartItem;
-use Coolblue\Interview\Entity\ShoppingCartLine;
+use App\Entity\ShoppingCart;
+use App\Entity\ShoppingCartItem;
+use App\Entity\ShoppingCartLine;
 
 class ShoppingCartRepository
 {
