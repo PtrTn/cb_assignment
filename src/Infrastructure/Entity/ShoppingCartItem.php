@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Entity;
+namespace App\Infrastructure\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
 
@@ -56,7 +56,7 @@ final class ShoppingCartItem
 
     /**
      * @var ShoppingCartLine
-     * @ORM\ManyToOne(targetEntity="App\Entity\ShoppingCartLine", inversedBy="items")
+     * @ORM\ManyToOne(targetEntity="App\Infrastructure\Entity\ShoppingCartLine", inversedBy="items")
      * @ORM\JoinColumn(name="shoppingcartlineid", referencedColumnName="shoppingcartlineid")
      */
     public $line;

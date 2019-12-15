@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Entity;
+namespace App\Infrastructure\Entity;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\ORM\Mapping as ORM;
@@ -23,7 +23,7 @@ final class ShoppingCart
 
     /**
      * @var ShoppingCartLine[]
-     * @ORM\OneToMany(targetEntity="App\Entity\ShoppingCartLine", mappedBy="shoppingCart")
+     * @ORM\OneToMany(targetEntity="App\Infrastructure\Entity\ShoppingCartLine", mappedBy="shoppingCart")
      */
     public $lines;
 
