@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Domain\Entity;
 
 use App\Domain\Dto\ItemDto;
+use InvalidArgumentException;
 
 final class Item
 {
@@ -25,6 +26,13 @@ final class Item
 
     public function __construct(int $id, int $quantity, int $price, string $productName, string $type)
     {
+        if ($quantity < 1) {
+            throw new InvalidArgumentException('An item should at least be one');
+        }
+        if ($price < 0) {
+            throw new InvalidArgumentException('An item can not have prices below zero');
+        }
+
         $this->id = $id;
         $this->quantity = $quantity;
         $this->price = $price;
