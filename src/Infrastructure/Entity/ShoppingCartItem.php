@@ -12,15 +12,6 @@ use Doctrine\ORM\Mapping as ORM;
  */
 final class ShoppingCartItem
 {
-    /** @var string */
-    const PRODUCTCLASS_PHYSICAL = 'physical';
-
-    /** @var string */
-    const PRODUCTCLASS_INSURANCE = 'insurance';
-
-    /** @var string */
-    const PRODUCTLCASS_SERVICE = 'service';
-
     /**
      * @var int
      *

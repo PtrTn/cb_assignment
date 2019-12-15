@@ -9,6 +9,15 @@ use InvalidArgumentException;
 
 final class Item
 {
+    /** @var string */
+    public const TYPE_PHYSICAL = 'physical';
+
+    /** @var string */
+    public const TYPE_INSURANCE = 'insurance';
+
+    /** @var string */
+    public const TYPE_SERVICE = 'service';
+
     /** @var int */
     private $id;
 

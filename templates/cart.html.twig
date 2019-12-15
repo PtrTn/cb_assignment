@@ -35,7 +35,7 @@
     <tr>
         <td>
             {% for item in line.items %}
-                {% if item.type == constant('App\\Infrastructure\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                {% if item.type == constant('App\\Domain\\Entity\\Item::TYPE_PHYSICAL') %}
                     <strong>{{ item.productName }}</strong><br/>
                 {% else %}
                     {{ item.type|capitalize }}: {{ item.productName }}<br/>
@@ -44,7 +44,7 @@
         </td>
         <td>
             {% for item in line.items %}
-                {% if item.type == constant('App\\Infrastructure\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                {% if item.type == constant('App\\Domain\\Entity\\Item::TYPE_PHYSICAL') %}
                     <strong>{{ item.quantity }}</strong><br/>
                 {% else %}
                     {{ item.quantity }}<br/>
@@ -54,7 +54,7 @@
         <td>
 
             {% for item in line.items %}
-                {% if item.type == constant('App\\Infrastructure\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                {% if item.type == constant('App\\Domain\\Entity\\Item::TYPE_PHYSICAL') %}
                     <strong>&euro; {{ (item.subtotal / 100)|number_format(2) }}</strong><br/>
                 {% else %}
                     &euro; {{ (item.subtotal / 100)|number_format(2) }}<br/>

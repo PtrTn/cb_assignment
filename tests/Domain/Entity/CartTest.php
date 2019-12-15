@@ -7,7 +7,6 @@ namespace App\Tests\Domain\Entity;
 use App\Domain\Entity\Cart;
 use App\Domain\Entity\Item;
 use App\Domain\Entity\Line;
-use App\Infrastructure\Entity\ShoppingCartItem;
 use Iterator;
 use PHPUnit\Framework\TestCase;
 
@@ -26,7 +25,7 @@ final class CartTest extends TestCase
 
     public function getTotalTestCases(): Iterator
     {
-        $item = new Item(1, 1, 10, 'Charger', ShoppingCartItem::PRODUCTCLASS_PHYSICAL);
+        $item = new Item(1, 1, 10, 'Charger', Item::TYPE_PHYSICAL);
 
         $emptyLine = new Line([]);
         $lineWithOneItem = new Line([$item]);

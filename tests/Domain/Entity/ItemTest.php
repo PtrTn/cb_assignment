@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Domain\Entity;
 
 use App\Domain\Entity\Item;
-use App\Infrastructure\Entity\ShoppingCartItem;
 use InvalidArgumentException;
 use Iterator;
 use PHPUnit\Framework\TestCase;
@@ -18,7 +17,7 @@ final class ItemTest extends TestCase
      */
     public function shouldCalculateTotal(int $quantity, int $price, int $expectedSubtotal): void
     {
-        $item = new Item(1, $quantity, $price, 'Charger', ShoppingCartItem::PRODUCTCLASS_PHYSICAL);
+        $item = new Item(1, $quantity, $price, 'Charger', Item::TYPE_PHYSICAL);
 
         $this->assertEquals($expectedSubtotal, $item->getSubtotal());
     }
@@ -31,7 +30,7 @@ final class ItemTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('An item should at least be one');
 
-        new Item(1, 0, 500, 'Charger', ShoppingCartItem::PRODUCTCLASS_PHYSICAL);
+        new Item(1, 0, 500, 'Charger', Item::TYPE_PHYSICAL);
     }
 
     /**
@@ -42,7 +41,7 @@ final class ItemTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('An item can not have prices below zero');
 
-        new Item(1, 1, -5, 'Charger', ShoppingCartItem::PRODUCTCLASS_PHYSICAL);
+        new Item(1, 1, -5, 'Charger', Item::TYPE_PHYSICAL);
     }
 
     public function getSubtotalTestCases(): Iterator
