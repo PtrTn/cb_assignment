@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Entity\ShoppingCart;
 use App\Repository\ShoppingCartRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -22,7 +23,11 @@ final class ShoppingCartController extends AbstractController
     public function index(Request $request): Response
     {
         $id = $request->query->getInt('cartid', 1);
-        $cart = $this->repository->getShoppingCart($id);
+        $cart = $this->repository->find($id);
+
+        if ($cart === null) {
+            $cart = new ShoppingCart;
+        }
 
         return $this->render('cart.html.twig', ['cart' => $cart]);
     }

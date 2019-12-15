@@ -1,50 +1,41 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Table(name="shoppingcart_line", indexes={@ORM\Index(name="shoppingcart", columns={"shoppingcartid"})})
+ * @ORM\Entity
+ */
 final class ShoppingCartLine
 {
-    /** @var int */
-    private $shoppingCartLineId;
-
-    /** @var ShoppingCartItem[] */
-    private $items = [];
+    /**
+     * @var int
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer", nullable=false)
+     */
+    public $shoppingcartlineid;
 
     /**
-     * @param int $shoppingCartLineId
-     * @param ShoppingCartItem[] $items
+     * @var ShoppingCart
+     * @ORM\ManyToOne(targetEntity="App\Entity\ShoppingCart", inversedBy="lines")
+     * @ORM\JoinColumn(name="shoppingcartid", referencedColumnName="shoppingcartid")
      */
-    public function __construct(int $shoppingCartLineId, array $items)
-    {
-        $this->shoppingCartLineId = $shoppingCartLineId;
-        array_walk($items, [$this, 'addItem']);
-    }
+    public $shoppingCart;
 
     /**
-     * @return int
+     * @var ShoppingCartItem[]
+     * @ORM\OneToMany(targetEntity="App\Entity\ShoppingCartItem", mappedBy="line")
      */
-    public function getShoppingCartLineId(): int
-    {
-        return $this->shoppingCartLineId;
-    }
+    public $items;
 
-    /**
-     * @return ShoppingCartItem[]
-     */
-    public function getItems(): array
+    public function __construct()
     {
-        return $this->items;
-    }
-
-    /**
-     * @param ShoppingCartItem $item
-     * @return ShoppingCartLine
-     */
-    public function addItem(ShoppingCartItem $item): self
-    {
-        $this->items[] = $item;
-
-        return $this;
+        $this->items = new ArrayCollection;
     }
 }

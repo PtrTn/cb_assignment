@@ -1,51 +1,35 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Entity;
 
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Table(name="shoppingcart")
+ * @ORM\Entity
+ */
 final class ShoppingCart
 {
-    /** @var int */
-    private $shoppingCartId;
-
-    /** @var ShoppingCartLine[] */
-    private $lines = [];
+    /**
+     * @var int
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer", nullable=false)
+     */
+    public $shoppingcartid;
 
     /**
-     * @param int $shoppingCartId
-     * @param ShoppingCartLine[] $lines
+     * @var ShoppingCartLine[]
+     * @ORM\OneToMany(targetEntity="App\Entity\ShoppingCartLine", mappedBy="shoppingCart")
      */
-    public function __construct(int $shoppingCartId, array $lines)
-    {
-        $this->shoppingCartId = $shoppingCartId;
-        array_walk($lines, [$this, 'addLine']);
-    }
+    public $lines;
 
-    /**
-     * @return int
-     */
-    public function getShoppingCartId(): int
+    public function __construct()
     {
-        return $this->shoppingCartId;
-    }
-
-    /**
-     * @return array
-     */
-    public function getLines(): array
-    {
-        return $this->lines;
-    }
-
-    /**
-     * @param ShoppingCartLine $line
-     * @return self
-     */
-    public function addLine(ShoppingCartLine $line): self
-    {
-        $this->lines[] = $line;
-
-        return $this;
+        $this->lines = new ArrayCollection;
     }
 
     /**
@@ -55,10 +39,10 @@ final class ShoppingCart
     {
         $total = 0;
 
-        foreach ($this->getLines() as $line)
+        foreach ($this->lines as $line)
         {
             /** @var ShoppingCartLine $line */
-            foreach ($line->getItems() as $item) {
+            foreach ($line->items as $item) {
                 /** @var ShoppingCartItem $item */
                 $total += $item->getSubtotal();
             }

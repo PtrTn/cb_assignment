@@ -31,33 +31,33 @@
     </tr>
     </thead>
     <tbody>
-    {% for line in cart.getLines() %}
+    {% for line in cart.lines%}
     <tr>
         <td>
-            {% for item in line.getItems() %}
-                {% if item.getProductClass() == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
-                    <strong>{{ item.getProductName }}</strong><br/>
+            {% for item in line.items %}
+                {% if item.productclass == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                    <strong>{{ item.productname }}</strong><br/>
                 {% else %}
-                    {{ item.getProductClass()|capitalize }}: {{ item.getProductName }}<br/>
+                    {{ item.productclass|capitalize }}: {{ item.productname }}<br/>
                 {% endif %}
             {% endfor %}
         </td>
         <td>
-            {% for item in line.getItems() %}
-                {% if item.getProductClass() == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
-                    <strong>{{ item.getQuantity }}</strong><br/>
+            {% for item in line.items %}
+                {% if item.productclass == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                    <strong>{{ item.quantity }}</strong><br/>
                 {% else %}
-                    {{ item.getQuantity }}<br/>
+                    {{ item.quantity }}<br/>
                 {% endif %}
             {% endfor %}
         </td>
         <td>
 
-            {% for item in line.getItems() %}
-                {% if item.getProductClass() == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
-                    <strong>&euro; {{ (item.getSubtotal / 100)|number_format(2) }}</strong><br/>
+            {% for item in line.items %}
+                {% if item.productclass == constant('App\\Entity\\ShoppingCartItem::PRODUCTCLASS_PHYSICAL') %}
+                    <strong>&euro; {{ (item.subTotal / 100)|number_format(2) }}</strong><br/>
                 {% else %}
-                    &euro; {{ (item.getSubtotal / 100)|number_format(2) }}<br/>
+                    &euro; {{ (item.subTotal / 100)|number_format(2) }}<br/>
                 {% endif %}
             {% endfor %}
         </td>
@@ -66,6 +66,6 @@
     </tbody>
 </table>
 
-<strong>Total: &euro; {{ (cart.getTotal() / 100)|number_format(2) }}</strong>
+<strong>Total: &euro; {{ (cart.total / 100)|number_format(2) }}</strong>
 </body>
 </html>

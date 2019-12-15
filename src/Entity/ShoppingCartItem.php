@@ -1,8 +1,15 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Entity;
 
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Table(name="shoppingcart_item", indexes={@ORM\Index(name="shoppingcartitem", columns={"shoppingcartlineid"})})
+ * @ORM\Entity
+ */
 final class ShoppingCartItem
 {
     /** @var string */
@@ -14,82 +21,51 @@ final class ShoppingCartItem
     /** @var string */
     const PRODUCTLCASS_SERVICE = 'service';
 
-    /** @var int */
-    protected $shoppingCartItemId;
-
-    /** @var int */
-    protected $quantity;
-
-    /** @var int */
-    protected $unitPrice;
-
-    /** @var string */
-    protected $productName;
-
-    /** @var string */
-    protected $productClass;
+    /**
+     * @var int
+     *
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer", nullable=false)
+     */
+    public $shoppingcartitemid;
 
     /**
-     * @param int $shoppingCartItemId
-     * @param int $quantity
-     * @param int $unitPrice
-     * @param string $productName
-     * @param string $productClass
+     * @var int
+     * @ORM\Column(type="integer", nullable=false)
      */
-    public function __construct(int $shoppingCartItemId, int $quantity, int $unitPrice, string $productName, string $productClass)
-    {
-        $this->shoppingCartItemId = $shoppingCartItemId;
-        $this->quantity = $quantity;
-        $this->unitPrice = $unitPrice;
-        $this->productName = $productName;
-        $this->productClass = $productClass;
-    }
+    public $quantity;
 
     /**
-     * @return int
+     * @var int
+     * @ORM\Column(type="integer", nullable=false)
      */
-    public function getShoppingCartItemId(): int
-    {
-        return $this->shoppingCartItemId;
-    }
+    public $unitprice;
 
     /**
-     * @return int
+     * @var string
+     * @ORM\Column(type="string", length=255, nullable=false)
      */
-    public function getQuantity(): int
-    {
-        return $this->quantity;
-    }
+    public $productname;
 
     /**
-     * @return int
+     * @var string
+     * @ORM\Column(type="string", length=255, nullable=false)
      */
-    public function getUnitPrice(): int
-    {
-        return $this->unitPrice;
-    }
+    public $productclass;
 
     /**
-     * @return string
+     * @var ShoppingCartLine
+     * @ORM\ManyToOne(targetEntity="App\Entity\ShoppingCartLine", inversedBy="items")
+     * @ORM\JoinColumn(name="shoppingcartlineid", referencedColumnName="shoppingcartlineid")
      */
-    public function getProductName(): string
-    {
-        return $this->productName;
-    }
-
-    /**
-     * @return string
-     */
-    public function getProductClass(): string
-    {
-        return $this->productClass;
-    }
+    public $line;
 
     /**
      * @return int
      */
     public function getSubtotal(): int
     {
-        return $this->quantity * $this->unitPrice;
+        return $this->quantity * $this->unitprice;
     }
 }
