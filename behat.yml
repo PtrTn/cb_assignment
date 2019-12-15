@@ -1,0 +1,14 @@
+default:
+  suites:
+    default:
+      paths: [ "features" ]
+      contexts:
+        - Behat\MinkExtension\Context\MinkContext
+        - ShoppingCartContext
+
+  extensions:
+    Behat\MinkExtension:
+      base_url:  'http://localhost:8080'
+      sessions:
+        default:
+          goutte: ~
